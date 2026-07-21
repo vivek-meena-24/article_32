@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Send a Letter Petition to the Supreme Court</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #1c2b45;
+    --paper: #fbf8f1;
+    --paper2: #f3efe3;
+    --paper-line: #dcd4bd;
+    --rust: #b5502e;
+    --pencil: #445;
+    --ink: #26241f;
+    --muted: #6b6558;
+    --ok: #3d6b45;
+    --tape: rgba(255, 245, 200, 0.55);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: #e9e2ce;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.015) 0px, rgba(0,0,0,0.015) 1px, transparent 1px, transparent 3px);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+  }
+  .wrap{
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 40px 20px 90px;
+  }
+
+  header.masthead{
+    max-width: 620px;
+    margin: 0 auto 36px;
+    text-align:center;
+  }
+  .stamp-doodle{
+    display:inline-block;
+    font-family:'Caveat', cursive;
+    font-size:15px;
+    color: var(--rust);
+    border: 2px solid var(--rust);
+    border-radius: 50% 50% 48% 52% / 55% 48% 52% 45%;
+    padding: 5px 14px;
+    transform: rotate(-4deg);
+    margin-bottom: 16px;
+  }
+  h1.title{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size: clamp(26px, 4vw, 38px);
+    margin: 0 0 14px;
+    letter-spacing:-0.01em;
+    color: var(--navy);
+  }
+  .sub{
+    font-size:15px;
+    color: var(--muted);
+    line-height:1.65;
+    margin: 0 auto 6px;
+  }
+  .byline{
+    font-family:'Caveat', cursive;
+    font-size:19px;
+    color: var(--pencil);
+    transform: rotate(-1deg);
+    margin-top: 10px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 30px;
+    align-items:start;
+  }
+  @media (max-width: 880px){
+    .grid{ grid-template-columns: 1fr; }
+  }
+
+  .panel{
+    background: var(--paper);
+    border-radius: 2px;
+    box-shadow: 4px 6px 0 rgba(28,43,69,0.08), 0 1px 0 rgba(0,0,0,0.04);
+    border: 1px solid rgba(28,43,69,0.08);
+  }
+
+  /* FORM PANEL */
+  .form-panel{
+    padding: 28px 28px 24px;
+    position:relative;
+    transform: rotate(-0.35deg);
+  }
+  .tape{
+    position:absolute;
+    top:-14px; left: 36px;
+    width:78px; height:26px;
+    background: var(--tape);
+    border: 1px solid rgba(180,150,50,0.25);
+    transform: rotate(-3deg);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+  }
+  .tape.two{ left:auto; right:34px; top:-12px; transform: rotate(4deg); width:60px; }
+
+  .form-title{
+    font-family:'Source Serif 4', serif;
+    font-size:20px;
+    font-weight:600;
+    margin: 6px 0 4px;
+    color: var(--navy);
+  }
+  .form-desc{
+    font-size:13px;
+    color: var(--muted);
+    margin: 0 0 22px;
+    line-height:1.5;
+  }
+  label{
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    color: var(--navy);
+    margin: 16px 0 6px;
+  }
+  label:first-of-type{ margin-top:0; }
+  .opt{
+    font-family:'Caveat', cursive;
+    font-weight:500;
+    font-size:14px;
+    color: var(--muted);
+    text-transform:none;
+    letter-spacing:0;
+  }
+  input[type=text], textarea, select{
+    width:100%;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14.5px;
+    padding: 10px 11px;
+    border: 1px solid var(--paper-line);
+    border-radius: 3px;
+    background: #fffdf8;
+    color: var(--ink);
+    outline:none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  input[type=text]:focus, textarea:focus, select:focus{
+    border-color: var(--rust);
+    box-shadow: 0 0 0 3px rgba(181,80,46,0.10);
+  }
+  textarea{ resize:vertical; min-height:64px; line-height:1.5; }
+  .hint{
+    font-size:12px;
+    color: var(--muted);
+    margin-top:6px;
+    line-height:1.55;
+  }
+  .hint.pencil{
+    font-family:'Caveat', cursive;
+    font-size:16px;
+    color: var(--rust);
+    margin-top:4px;
+  }
+  .privacy-note{
+    margin-top:22px;
+    padding:13px 15px;
+    background: var(--paper2);
+    border: 1px dashed #b6ac8e;
+    font-size:12.5px;
+    line-height:1.6;
+    color:#4a4638;
+    border-radius:3px;
+    transform: rotate(0.4deg);
+  }
+  .privacy-note b{ color: var(--ok); }
+
+  .actions{
+    margin-top:22px;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  button.act{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:12px 16px;
+    border-radius:3px;
+    border: 1.5px solid var(--navy);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition: transform .1s ease, background .15s ease;
+  }
+  button.act:active{ transform: translateY(2px); }
+  .btn-primary{
+    background: var(--navy);
+    color: var(--paper);
+    border-color: var(--navy);
+  }
+  .btn-primary:hover{ background: #14203a; }
+  .btn-secondary{
+    background: transparent;
+    color: var(--navy);
+  }
+  .btn-secondary:hover{ background: rgba(28,43,69,0.06); }
+  .btn-tertiary{
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    font-weight:500;
+    font-size:12.5px;
+    padding:6px;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+  }
+  .status-msg{
+    font-family:'Caveat', cursive;
+    font-size:16px;
+    color: var(--ok);
+    min-height:18px;
+    text-align:center;
+    font-weight:600;
+  }
+
+  /* DOCUMENT PANEL */
+  .doc-panel{
+    padding: 0;
+    overflow:hidden;
+    transform: rotate(0.3deg);
+  }
+  .doc-tab{
+    background: var(--navy);
+    color: rgba(251,248,241,0.75);
+    font-size:12px;
+    font-family:'IBM Plex Mono', monospace;
+    padding:11px 26px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .doc-body{
+    padding: 38px 40px 46px;
+    font-family:'Source Serif 4', serif;
+    color: var(--ink);
+    font-size:15px;
+    line-height:1.75;
+    min-height: 540px;
+    background: var(--paper);
+    position:relative;
+  }
+  .doc-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height:1.9;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--paper-line);
+  }
+  .doc-meta .k{ color: var(--navy); font-weight:500; }
+  .doc-to{ margin: 4px 0 18px; }
+  .doc-subject{ font-weight:600; margin: 4px 0 20px; }
+  .doc-para{ margin: 0 0 16px; }
+  .doc-sign{ margin-top: 26px; }
+  .fillable{
+    border-bottom: 1px dotted var(--rust);
+    color: var(--navy);
+    font-weight:600;
+    padding: 0 2px;
+  }
+  .fillable.empty{
+    color: #b3a888;
+    font-weight:400;
+    font-style:italic;
+  }
+  .margin-note{
+    font-family:'Caveat', cursive;
+    color: var(--rust);
+    font-size: 15px;
+    position: relative;
+    display:inline-block;
+    margin-left: 6px;
+    transform: rotate(-2deg);
+  }
+  .margin-note::before{ content: "← "; }
+
+  footer.foot{
+    text-align:center;
+    margin-top:36px;
+    color: var(--muted);
+    font-size:12.5px;
+    line-height:1.6;
+  }
+  footer.foot .sign{
+    font-family:'Caveat', cursive;
+    font-size:18px;
+    color: var(--pencil);
+    display:block;
+    margin-top:6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <span class="stamp-doodle">not a lawyer, just a citizen</span>
+    <h1 class="title">Send a Letter Petition to the Supreme Court</h1>
+    <p class="sub">Type your details in below and watch the letter fill in on the right. When it looks right, hit the button and your own email app takes over — I never see or store what you type here.</p>
+  </header>
+
+  <div class="grid">
+
+    <!-- FORM -->
+    <section class="panel form-panel">
+      <div class="tape"></div>
+      <div class="tape two"></div>
+      <h2 class="form-title">Your details</h2>
+      <p class="form-desc">Just enough to sign the letter — name and address. ID proof is up to you. Nothing here gets saved anywhere; close the tab and it's gone.</p>
+
+      <label for="name">Your name</label>
+      <input type="text" id="name" placeholder="e.g. Anita Sharma" autocomplete="name">
+
+      <label for="address">Your address</label>
+      <textarea id="address" placeholder="House no., street, city, state, PIN code" autocomplete="street-address"></textarea>
+
+      <label for="idType">ID proof type <span class="opt">(optional)</span></label>
+      <select id="idType">
+        <option value="Aadhaar Card">Aadhaar Card</option>
+        <option value="Voter ID">Voter ID</option>
+        <option value="Passport">Passport</option>
+        <option value="PAN Card">PAN Card</option>
+      </select>
+
+      <label for="idNumber">ID proof number <span class="opt">(optional)</span></label>
+      <input type="text" id="idNumber" placeholder="Enter the number" autocomplete="off">
+
+      <div class="privacy-note">
+        <b>This stays with you.</b> There's no server behind this page — it's just a form and a bit of javascript. Your details only exist to fill in the letter text. The send button opens your own mail app with the draft ready; you look it over and hit send yourself.
+      </div>
+
+      <div class="actions">
+        <button class="act btn-primary" id="mailBtn" type="button">✉ Open in my email app</button>
+        <button class="act btn-secondary" id="copyBtn" type="button">Copy the letter</button>
+        <button class="act btn-tertiary" id="downloadBtn" type="button">or just download it as a .txt</button>
+      </div>
+      <p class="status-msg" id="statusMsg"></p>
+    </section>
+
+    <!-- DOCUMENT PREVIEW -->
+    <section class="panel doc-panel">
+      <div class="doc-tab"><span>preview — updates as you type</span><span id="charCount">0 characters</span></div>
+      <div class="doc-body" id="docBody">
+        <div class="doc-meta">
+          <div><span class="k">To:</span> pil-cell@sci.nic.in</div>
+          <div><span class="k">Cc:</span> supremecourt@nic.in</div>
+          <div><span class="k">Subject:</span> Letter Petition under Article 32 - Violation of Fundamental Rights (Articles 19 &amp; 21)</div>
+        </div>
+
+        <div class="doc-to">
+          To,<br>
+          The Hon'ble Chief Justice of India,<br>
+          Supreme Court of India, New Delhi.
+        </div>
+
+        <div class="doc-subject">Subject: Letter Petition under Article 32 for Violation of Fundamental Rights.</div>
+
+        <p class="doc-para">Respected Chief Justice of India,</p>
+
+        <p class="doc-para">I am writing to bring to your urgent attention the ongoing violation of our Fundamental Rights guaranteed under Article 19(1)(a) [Freedom of Speech] and Article 19(1)(b) [Peaceful Assembly] of the Constitution of India.</p>
+
+        <p class="doc-para">Citizens attempting to engage in peaceful, democratic protests are facing excessive force, arbitrary invocation of Section 163 BNSS (formerly Sec 144 CrPC), and state inaction despite continuous peaceful demonstrations.</p>
+
+        <p class="doc-para">I humbly request the Hon'ble Supreme Court to treat this communication as a Letter Petition under Article 32 and issue appropriate directions to protect our constitutional rights and democratic values.</p>
+
+        <div class="doc-sign">
+          Yours sincerely,<br><br>
+          Name: <span class="fillable empty" id="prevName">[your name]</span><br>
+          Address: <span class="fillable empty" id="prevAddress">[your address]</span><br>
+          ID Proof: <span class="fillable empty" id="prevId">not included</span>
+          <span class="margin-note" id="marginNote"></span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    Just a page for filling in a letter and handing it to your email app — not affiliated with the Supreme Court or the NIC.
+    <span class="sign">good luck with it.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const nameEl = document.getElementById('name');
+  const addressEl = document.getElementById('address');
+  const idTypeEl = document.getElementById('idType');
+  const idNumberEl = document.getElementById('idNumber');
+
+  const prevName = document.getElementById('prevName');
+  const prevAddress = document.getElementById('prevAddress');
+  const prevId = document.getElementById('prevId');
+  const marginNote = document.getElementById('marginNote');
+  const charCount = document.getElementById('charCount');
+  const statusMsg = document.getElementById('statusMsg');
+
+  function setField(el, value, placeholder){
+    if(value && value.trim().length){
+      el.textContent = value.trim();
+      el.classList.remove('empty');
+    } else {
+      el.textContent = placeholder;
+      el.classList.add('empty');
+    }
+  }
+
+  function idProofText(){
+    const type = idTypeEl.value;
+    const num = idNumberEl.value.trim();
+    return num ? (type + ': ' + num) : '';
+  }
+
+  function buildLetterBody(){
+    const name = nameEl.value.trim() || '[Your Name]';
+    const address = addressEl.value.trim() || '[Your Address]';
+    const idText = idProofText();
+    const signLines = [
+      "Yours sincerely,",
+      "Name: " + name,
+      "Address: " + address
+    ];
+    if(idText){ signLines.push("ID Proof: " + idText); }
+
+    return [
+"To,",
+"The Hon'ble Chief Justice of India,",
+"Supreme Court of India, New Delhi.",
+"",
+"Subject: Letter Petition under Article 32 for Violation of Fundamental Rights.",
+"",
+"Respected Chief Justice of India,",
+"",
+"I am writing to bring to your urgent attention the ongoing violation of our Fundamental Rights guaranteed under Article 19(1)(a) [Freedom of Speech] and Article 19(1)(b) [Peaceful Assembly] of the Constitution of India.",
+"",
+"Citizens attempting to engage in peaceful, democratic protests are facing excessive force, arbitrary invocation of Section 163 BNSS (formerly Sec 144 CrPC), and state inaction despite continuous peaceful demonstrations.",
+"",
+"I humbly request the Hon'ble Supreme Court to treat this communication as a Letter Petition under Article 32 and issue appropriate directions to protect our constitutional rights and democratic values.",
+"",
+    ].join("\n") + signLines.join("\n");
+  }
+
+  function refreshPreview(){
+    setField(prevName, nameEl.value, '[your name]');
+    setField(prevAddress, addressEl.value, '[your address]');
+    setField(prevId, idProofText(), 'not included');
+    charCount.textContent = buildLetterBody().length + ' characters';
+    marginNote.textContent = (nameEl.value.trim() && addressEl.value.trim())
+      ? 'ready to go'
+      : '';
+  }
+
+  [nameEl, addressEl, idTypeEl, idNumberEl].forEach(el=>{
+    el.addEventListener('input', refreshPreview);
+    el.addEventListener('change', refreshPreview);
+  });
+  refreshPreview();
+
+  function flashStatus(msg){
+    statusMsg.textContent = msg;
+    setTimeout(()=>{ statusMsg.textContent = ''; }, 3200);
+  }
+
+  document.getElementById('mailBtn').addEventListener('click', function(){
+    const subject = "Letter Petition under Article 32 - Violation of Fundamental Rights (Articles 19 & 21)";
+    const body = buildLetterBody();
+    const to = "pil-cell@sci.nic.in";
+    const cc = "supremecourt@nic.in";
+    const url = "mailto:" + encodeURIComponent(to)
+      + "?cc=" + encodeURIComponent(cc)
+      + "&subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+    window.location.href = url;
+    flashStatus('opening your email app…');
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', async function(){
+    const text = "To: pil-cell@sci.nic.in\nCc: supremecourt@nic.in\nSubject: Letter Petition under Article 32 - Violation of Fundamental Rights (Articles 19 & 21)\n\n" + buildLetterBody();
+    try{
+      await navigator.clipboard.writeText(text);
+      flashStatus('copied — go paste it in!');
+    }catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      flashStatus('copied — go paste it in!');
+    }
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    const text = "To: pil-cell@sci.nic.in\nCc: supremecourt@nic.in\nSubject: Letter Petition under Article 32 - Violation of Fundamental Rights (Articles 19 & 21)\n\n" + buildLetterBody();
+    const blob = new Blob([text], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'article-32-letter-petition.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    flashStatus('downloaded.');
+  });
+})();
+</script>
+</body>
+</html>
